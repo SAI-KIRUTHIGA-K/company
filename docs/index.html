@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMPANY LAUNCH</title>
+    <style>
+        body{
+            background-image:url("pictures/background.png");
+            background-size: cover;
+            height:90vh;
+            width:90vw;
+        }
+        span{
+            color:red;
+        }
+        .content {
+            
+            margin-top:5%;
+            margin-left:10%;
+            
+        }
+        .content p{
+            font-size:24px;
+            margin-bottom:0%;
+        }
+        .content h1{
+            font-weight: 600;
+            margin-top:1%;
+            font-size:70px;
+            margin-bottom:0;
+        }
+       
+        .time{
+            display:flex;
+            margin-top:20px;
+        }
+       
+        .logo{
+            width:150px;
+            padding:2%;
+        }
+        .time div{
+            flex-basis:100px;
+        }
+        .time div p{
+            font-size:60px;
+            margin-bottom:10%;
+
+        }
+        .time span{
+            font-size: 24px;
+        }
+        .learn-button img{
+            width:15px;
+            padding-left:3px;
+            bottom:2px;
+        }
+        .learn-button{
+            font-size:20px;
+            background-color:rgba(137, 43, 226, 0.222);
+            color:white;
+            border-radius: 10px;
+            cursor:pointer;
+            border:none;
+            margin-top:2%;
+            padding:1%;
+            margin-top:4%;
+            border:1px white solid;
+            display:flex;
+            align-items:center;
+        }
+        .rocket{
+            width:150px;
+            position:absolute;
+            right:10%;
+            bottom:8%;
+            animation:rocket 5s infinite;
+        }
+        @keyframes rocket{
+            0%{
+                bottom:0%;
+                opacity:0;
+            }
+            100%{
+                bottom:105%;
+                opacity:1;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <img class="logo" src="pictures/logo.png">
+    <div class="content">
+        <p>Website is Under maintainence</p>
+        <h1>Website will be <span>launched</span> soon..</h1>
+        <div class="time">
+            <div >
+                <p class="days">00</p>
+                <span>Days</span>
+            </div>
+            <div >
+                <p class="hours">00</p>
+                <span>Hours</span>
+            </div>
+            <div >
+                <p class="minutes">00</p>
+                <span>Minutes</span>
+            </div>
+            <div >
+                <p class="seconds">00</p>
+                <span>Seconds</span>
+            </div>
+        </div>
+        <button class="learn-button">Learn more<img src="pictures/triangle.png"></button>
+    </div>
+    <img class="rocket" src="pictures/rocket.png">
+    <script>
+        const countdowndate=new Date("oct 24,2027 00:00:00").getTime();
+        var x=setInterval(function(){
+            var now=new Date().getTime();
+            var distance= countdowndate - now;
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.querySelector(".days").innerHTML=padzero(days);
+            document.querySelector(".hours").innerHTML=padzero(hours);
+            document.querySelector(".minutes").innerHTML=padzero(minutes);
+            document.querySelector(".seconds").innerHTML=padzero(seconds);
+
+        },500)
+        function padzero(number){
+            return number<10?"0"+number:number;
+
+        }
+    </script>
+    
+</body>
+</html>
